@@ -1,0 +1,60 @@
+/* Estilo para el contenedor con altura máxima */
+.table-responsive {
+max-height: 500px;
+/* Ajusta esta altura según tus necesidades */
+overflow-y: auto;
+}
+
+.modificar {
+background-color: #a55feb;
+color: white;
+border: none;
+cursor: pointer;
+padding: 5px 10px;
+border-radius: 10px;
+ }
+
+.modificar:hover {
+    transform: scale(1.07);
+background-color: #c077f5;
+transition: 0.5s;
+}
+
+.delet {
+background-color: #FF0000;
+color: white;
+border: none;
+cursor: pointer;
+padding: 5px 10px;
+border-radius: 10px;
+text-decoration: none;
+}
+
+.delet:hover {
+    transform: scale(1.07);
+background-color: #ff6969;
+transition: 0.5s;
+}
+
+.cancel{
+background-color: #939292;
+color: white;
+border: none;
+cursor: pointer;
+padding: 5px 10px;
+border-radius: 10px;
+}
+
+.cancel:hover {
+    transform: scale(1.07);
+    background-color: #f577a3;
+    transition: 0.5s;
+}
+
+.modal-header{
+    background-color: #f577a3;
+}
+
+.modal-body{
+    background-color: #fceff6;
+}

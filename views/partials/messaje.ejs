@@ -1,0 +1,12 @@
+<% if (error_msg) { %>
+    <div>
+        <div class="alert-danger alert-dismissible fade show text-center" role="alert">
+            <%= error_msg %>
+    </div>
+    </div>
+
+<% } if (success_msg) { %>
+    <div class="alert-success alert-dismissible fade show text-center" role="alert">
+        <%= success_msg %>
+    </div>
+<% } %>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/tabla.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="./img/logo_DIF.png">
+    <title>Vista Administrador</title>
+</head>
+
+<body style="background-color: rgb(255, 248, 254);">
+    <%- include('./partials/_header.ejs') %>
+
+<div class="container mt-3">
+
+    <h5 class="text-center mb-3">Administrar citas</h5>
+
+    <!-- Buscador -->
+    <form action="/search" method="POST" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="termino" class="form-control" placeholder="Buscar..." required>
+            <button class="btn btn-secondary">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </form>
+
+    <!-- Tabla -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Apellido paterno</th>
+                    <th>Apellido materno</th>
+                    <th>F. Nacimiento</th>
+                    <th>F. Cita</th>
+                    <th>Hora</th>
+                    <th>Motivo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% if (data && data.length > 0) { %>
+                    <% data.forEach((cita, index) => { %>
+                        <tr>
+
+                            <td><%= index + 1 %></td>
+                            <td><%= cita.nombre %></td>
+                            <td><%= cita.apellido_paterno %></td>
+                            <td><%= cita.apellido_materno %></td>
+                            <td><%= cita.fecha_nacimiento %></td>
+                            <td><%= cita.fecha_cita %></td>
+                            <td><%= cita.hora_cita %></td>
+                            <td><%= cita.motivo %></td>
+
+                            <td>
+                                <button class="btn btn-sm btn-primary modificar"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#editModal"
+                                    data-id="<%= cita.id %>"
+                                    data-nombre="<%= cita.nombre %>"
+                                    data-apellido-paterno="<%= cita.apellido_paterno %>"
+                                    data-apellido-materno="<%= cita.apellido_materno %>"
+                                    data-fecha-nacimiento="<%= cita.fecha_nacimiento %>"
+                                    data-fecha-cita="<%= cita.fecha_cita %>"
+                                    data-hora-cita="<%= cita.hora_cita %>"
+                                    data-motivo="<%= cita.motivo %>">
+                                    Editar
+                                </button>
+
+                                <button class="btn btn-sm btn-danger delete"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmDeleteModal"
+                                    data-id="<%= cita.id %>">
+                                    Eliminar
+                                </button>
+                            </td>
+
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="9" class="text-center">No hay citas</td>
+                    </tr>
+                <% } %>
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+        <!-- modal para mostrar los resultados de la búsqueda -->
+        <div class="modal fade" id="searchResultsModal" tabindex="-1" aria-labelledby="searchResultsModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="searchResultsModalLabel">Resultados de la búsqueda</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">No</th>
+                                        <th scope="col">Nombre</th>
+                                        <th scope="col">Apellido paterno</th>
+                                        <th scope="col">Apellido materno</th>
+                                        <th scope="col">Fecha de Nacimiento</th>
+                                        <th scope="col">Fecha de Cita</th>
+                                        <th scope="col">Hora de Cita</th>
+                                        <th scope="col">Motivo</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="searchResultsTableBody">
+                                    <!-- Aquí se insertarán los resultados de la búsqueda -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary " data-bs-dismiss="modal">
+                            <i class="fas fa-times"></i> Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de confirmación -->
+        <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content text-center">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="confirmDeleteModalLabel">Confirmar Eliminación</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        ¿Estás seguro de que deseas eliminar esta cita?
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <button type="button" class="btn btn-secondary cancel" data-bs-dismiss="modal">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        <a id="confirmDeleteButton" href="#" class="btn btn-danger delet">
+                            <i class="fas fa-trash-alt"></i> Eliminar
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de edición -->
+        <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editModalLabel">Editar Cita</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="editForm" action="/actualizarCita/" method="post">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><b>ID</b></label>
+                                    <input class="form-control" type="text" id="edit-id" name="id" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="edit-nombre" class="form-label"><b>Nombre</b></label>
+                                    <input class="form-control" type="text" id="edit-nombre" name="nombre">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="edit-apellido_paterno" class="form-label"><b>Apellido
+                                            Paterno</b></label>
+                                    <input class="form-control" type="text" id="edit-apellido_paterno"
+                                        name="apellido_paterno">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="edit-apellido_materno" class="form-label"><b>Apellido
+                                            Materno</b></label>
+                                    <input class="form-control" type="text" id="edit-apellido_materno"
+                                        name="apellido_materno">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="edit-fecha_nacimiento" class="form-label"><b>Fecha de
+                                            Nacimiento</b></label>
+                                    <input class="form-control" type="date" id="edit-fecha_nacimiento"
+                                        name="fecha_nacimiento">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="edit-fecha_cita" class="form-label"><b>Fecha de la Cita</b></label>
+                                    <input class="form-control" type="date" id="edit-fecha_cita" name="fecha_cita">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="edit-hora_cita" class="form-label"><b>Hora de la Cita</b></label>
+                                    <input class="form-control" type="time" id="edit-hora_cita" name="hora_cita">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit-motivo" class="form-label"><b>Motivo</b></label>
+                                <textarea class="form-control" id="edit-motivo" name="motivo" rows="3"></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="button" class="btn btn-secondary cancel" data-bs-dismiss="modal">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </button>
+                                <button type="submit" class="btn btn-primary modificar">
+                                    <i class="fas fa-save"></i> Guardar Cambios
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JavaScript al final de la página -->
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const searchForm = document.getElementById('searchForm');
+
+                searchForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const searchTerm = document.getElementById('termino').value;
+
+                    fetch('/search', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ termino: searchTerm })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            // Renderiza los resultados en el modal
+                            const modalBody = document.querySelector('#searchResultsModal #searchResultsTableBody');
+                            if (data && data.length > 0) {
+                                let html = '';
+                                data.forEach((cita, index) => {
+                                    // Formatear las fechas y horas
+                                    const fechaNacimiento = new Date(cita.fecha_nacimiento).toLocaleDateString();
+                                    const fechaCita = new Date(cita.fecha_cita).toLocaleDateString();
+                                    // Obtener solo la hora en formato HH:mm
+                                    const horaCita = cita.hora_cita.substring(0, 5);
+
+                                    html += `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${cita.nombre}</td>
+                                <td>${cita.apellido_paterno}</td>
+                                <td>${cita.apellido_materno}</td>
+                                <td class="fecha">${fechaNacimiento}</td>
+                                <td class="fecha">${fechaCita}</td>
+                                <td class="hora">${horaCita}</td>
+                                <td>${cita.motivo}</td>
+                                <td>
+                                    <button class="btn btn-danger delet" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-id="${cita.id}">
+                                        <i class="fas fa-trash-alt"></i> Eliminar
+                                    </button>
+                                    <button class="btn btn-primary modificar" data-bs-toggle="modal" data-bs-target="#editModal" 
+                                            data-id="${cita.id}" 
+                                            data-nombre="${cita.nombre}"
+                                            data-apellido-paterno="${cita.apellido_paterno}"
+                                            data-apellido-materno="${cita.apellido_materno}"
+                                            data-fecha-nacimiento="${cita.fecha_nacimiento}"
+                                            data-fecha-cita="${cita.fecha_cita}"
+                                            data-hora-cita="${cita.hora_cita}"
+                                            data-motivo="${cita.motivo}">
+                                            <i class="fas fa-edit"></i> Editar
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                                });
+                                modalBody.innerHTML = html;
+                            } else {
+                                modalBody.innerHTML = '<tr><td colspan="9" class="text-center">No se encontraron citas.</td></tr>';
+                            }
+
+                            // Abre el modal
+                            const searchResultsModal = new bootstrap.Modal(document.getElementById('searchResultsModal'));
+                            searchResultsModal.show();
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Hubo un error al buscar las citas.');
+                        });
+                });
+            });
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const confirmDeleteModal = document.getElementById('confirmDeleteModal');
+                confirmDeleteModal.addEventListener('show.bs.modal', function (event) {
+                    const button = event.relatedTarget;
+                    const id = button.getAttribute('data-id');
+                    const confirmDeleteButton = document.getElementById('confirmDeleteButton');
+                    confirmDeleteButton.href = '/eliminarA/' + id;
+                });
+
+                const editModal = document.getElementById('editModal');
+                editModal.addEventListener('show.bs.modal', function (event) {
+                    const button = event.relatedTarget;
+                    const id = button.getAttribute('data-id');
+                    const nombre = button.getAttribute('data-nombre');
+                    const apellidoPaterno = button.getAttribute('data-apellido-paterno');
+                    const apellidoMaterno = button.getAttribute('data-apellido-materno');
+                    const fechaNacimiento = button.getAttribute('data-fecha-nacimiento');
+                    const fechaCita = button.getAttribute('data-fecha-cita');
+                    // Obtener solo la hora en formato HH:mm
+                    const horaCita = button.getAttribute('data-hora-cita').substring(0, 5);
+                    const motivo = button.getAttribute('data-motivo');
+
+                    // Poblar los campos del formulario en el modal
+                    document.getElementById('edit-id').value = id;
+                    document.getElementById('edit-nombre').value = nombre;
+                    document.getElementById('edit-apellido_paterno').value = apellidoPaterno;
+                    document.getElementById('edit-apellido_materno').value = apellidoMaterno;
+                    document.getElementById('edit-fecha_nacimiento').value = new Date(fechaNacimiento).toISOString().substr(0, 10);
+                    document.getElementById('edit-fecha_cita').value = new Date(fechaCita).toISOString().substr(0, 10);
+                    document.getElementById('edit-hora_cita').value = horaCita;
+                    document.getElementById('edit-motivo').value = motivo;
+
+                    // Actualizar la acción del formulario para incluir el id de la cita
+                    document.getElementById('editForm').action = '/actualizarCita/' + id;
+                });
+            });
+        </script>
+
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+            crossorigin="anonymous"></script>
+
+
+        <%- include('./partials/_footer.ejs') %>
+
+</body>
+
+</html>

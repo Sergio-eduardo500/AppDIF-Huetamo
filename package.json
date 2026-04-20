@@ -1,0 +1,33 @@
+{
+  "name": "appdif-huetamo",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "serve": "nodemon ./bin/www",
+    "dev": "nodemon ./bin/www"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "connect-flash": "^0.1.1",
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "ejs": "^3.1.10",
+    "express": "~4.19.1",
+    "express-flash": "^0.0.2",
+    "express-myconnection": "^1.0.4",
+    "express-session": "^1.18.0",
+    "http-errors": "~1.6.3",
+    "moment": "^2.30.1",
+    "morgan": "~1.9.1",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.10.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "path": "^0.12.7",
+    "sequelize": "^6.37.2",
+    "sweetalert2": "^11.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

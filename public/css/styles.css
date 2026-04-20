@@ -1,0 +1,236 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    box-sizing: border-box; 
+}
+
+h2 {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 4rem;
+}
+
+/* Aqui se le asigna el tamaño de acuerdo al tamaño de tus imagenes */
+
+/* Ancho 810px -width
+Altura/Alto 540px */
+.slider-frame {
+    width: 810px;
+    height: auto;
+    margin: 50px auto 0;
+    overflow: hidden;
+  
+
+}
+
+.slider-frame ul {
+    display: flex;
+    padding: 0;
+    width: 400%;
+
+
+     /* Aqui aplicaremos la animación para el carrusel */
+
+     animation: slide 15s infinite alternate ease-in-out;
+}
+
+.slider-frame li {
+    list-style: none;
+    width: 100%;
+}
+
+.slider-frame img {
+    width: 100%;
+}
+
+
+/* Propiedades de la animación */
+@keyframes slide {
+    /* como son 4 imagenes son 4 espacios */
+    0% { margin-left: 0%; }
+    20% { margin-left: 0%; }
+
+    25% { margin-left: -100%; }
+    45% { margin-left: -100%; }
+
+    50% { margin-left: -200%; }
+    70% { margin-left: -200%; }
+
+    75% { margin-left: -300%; }
+    95% { margin-left: -300%; }
+}
+
+/* imagen main */
+
+.card-container {
+   width: 1400px;
+   height: auto;
+   background-color: #fff;
+   border-radius: 10px;
+   box-shadow: 0px 3px 10px rgba(31, 31, 31, .1); 
+   display: flex;
+   margin: auto;
+   margin-top: 100px;
+}
+
+.container img {
+    flex-grow: 1;
+    flex-basis: 200;
+}
+
+.ima :hover{
+    transition: opacity 0.5s ease-in-out;
+    opacity: 0.5;
+}
+
+/* el espacio del parrafo de abajo */
+.historia {
+    margin-bottom: 100px;
+}
+
+.card-container servicios{
+    margin-left: 50px;
+    
+}
+
+
+
+.noticias {
+    height: 350px;
+    width: 100%;
+    background-color: #f7aab2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+/* .noticias {
+    width: 1400px;
+    height: auto;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 3px 10px rgba(31, 31, 31, .1); 
+ 
+    display: flex;
+    margin: auto;
+    margin-top: 100px;
+} */
+
+.image-container {
+    /* es un %40 del 700px que puse */
+    width: 40%;  
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px 0 0 10px;
+
+}
+
+/* Acomodamos los textos */
+.text-container {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 15px;
+}
+
+/* h2 class objetivo */
+.objetivo {
+    color: #754285;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.title{
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+/* 
+.biography{
+    color: rgb(26, 24, 24);
+    font-size: 16px;
+} */
+
+/* espacio victor */
+
+/* Nueva parte ------------------------------------------------------ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* .noticias {
+    height: 350px;
+    width: 100%;
+    background-color: #fbd0d5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+} */
+
+.cont-imagenes {
+    margin: 0 50px 0 50px;
+    overflow-y: auto; 
+    white-space: nowrap; /
+}
+
+.cont-imagenes::-webkit-scrollbar {
+    height: 2.5px;
+    margin-top: 10px;
+}
+
+.img-cont {
+    height: 250px;
+    width: 400px;
+    display: inline-block; 
+    margin-right: 10px; 
+}
+
+.img-cont img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    background-size: cover;
+    border: 1px solid white;
+    border-radius: 15px;
+}
+
+.img-cont img:hover {
+    transform: scale(.9); /* Ajusta el valor de escala según tu preferencia */
+    transition: transform 0.3s ease; /* Agrega una transición suave */
+}
+
+/* Estilo del Contenedor de Ubicación */
+
+
+
+.card-container.ubicacion iframe {
+    width: 165%;
+    height: 400px;
+    border: none;
+    border-radius: 10px;
+}
+
+.btn-custom {
+    border-radius: 35px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.btn-custom:hover {
+    color: #272346;
+}
+

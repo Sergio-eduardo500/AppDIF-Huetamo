@@ -1,0 +1,87 @@
+
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm border-bottom border-2">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="./img/logo_DIF.png">
+            <img src="./img/logo_DIF.png" alt="Logo DIF" width="55" height="45">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="principal.ejs">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-clinic-medical"></i> Servicios
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="medico.ejs"><i class="fas fa-user-md"></i> Médico general</a></li>
+                        <li><a class="dropdown-item" href="dentista.ejs"><i class="fas fa-tooth"></i> Odontólogo</a></li>
+                        <li><a class="dropdown-item" href="fisioterapeuta.ejs"><i class="fas fa-wheelchair"></i> Fisioterapeuta</a></li>
+                        <li><a class="dropdown-item" href="psicologia.ejs"><i class="fas fa-brain"></i> Psicóloga</a></li>
+                        <li><a class="dropdown-item" href="asesoramiento_Juridico.ejs"><i class="fas fa-balance-scale"></i> Asesoría jurídica</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-hands-helping"></i> Asistencia
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-hands"></i> Apoyos</a></li>
+                        <li><a class="dropdown-item" href="campanias.ejs"><i class="fas fa-bullhorn"></i> Campañas</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-utensils"></i> Asistencia alimentaria</a></li>
+                    </ul>
+                </li>
+                
+                
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-building"></i> Dependencias
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-home"></i> Estancia del adulto mayor</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-baby"></i> Estancia infantil (guardería)</a></li>
+                    </ul>
+                </li>
+                
+                
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-toolbox"></i> Recursos
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="organigrama.ejs"><i class="fas fa-sitemap"></i> Organigrama</a></li>
+                        <!-- Otros elementos del menú desplegable -->
+                    </ul>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-newspaper"></i> Noticias
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="login.ejs">
+                        <i class="fas fa-sign-out-alt"></i>Cerrar sesión</a>
+                </li>
+                
+            </ul>
+            
+            <form class="d-flex" role="search">
+                <input class="form-control me-2 rounded-pill" type="search" placeholder="Buscar..." aria-label="Search">
+                <!-- <button class="btn btn-outline-success" type="submit">Search</button> -->
+            </form>
+        </div>
+    </div>
+</nav>
